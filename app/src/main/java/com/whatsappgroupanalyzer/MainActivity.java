@@ -92,18 +92,25 @@ public class MainActivity extends Activity {
       StringBuilder out = new StringBuilder();
       for (int i = 0; i < s.length(); i++) {
           char c = s.charAt(i);
-          if (c >= '\\u0660' && c <= '\\u0669') c = (char) ('0' + c - '\\u0660');
-          else if (c >= '\\u06F0' && c <= '\\u06F9') c = (char) ('0' + c - '\\u06F0');
-          if (c == '\\u060C') c = ',';
-          if (c == '\\u200e' || c == '\\u200f' ||
-              c == '\\u202a' || c == '\\u202b' ||
-              c == '\\u202c' || c == '\\u2066' ||
-              c == '\\u2067' || c == '\\u2069') continue;
+
+          if (c >= 0x0660 && c <= 0x0669)
+              c = (char) ('0' + c - 0x0660);
+          else if (c >= 0x06F0 && c <= 0x06F9)
+              c = (char) ('0' + c - 0x06F0);
+
+          if (c == 0x060C) c = ',';
+
+          if (c == 0x200E || c == 0x200F ||
+              c == 0x202A || c == 0x202B ||
+              c == 0x202C || c == 0x2066 ||
+              c == 0x2067 || c == 0x2069) continue;
+
           out.append(c);
       }
       return out.toString().trim();
   }
 
+  
   private String cleanName(String s) { return s.replace("\u200e", "").replace("\u202a", "").replace("\u202c", "").trim(); }
     private boolean isSystemName(String s) { String x = s.toLowerCase(java.util.Locale.ROOT); return x.contains("messages and calls are end-to-end encrypted") || x.contains("تم إنشاء هذه المجموعة") || x.contains("انضم") || x.contains("غادر"); }
 }
